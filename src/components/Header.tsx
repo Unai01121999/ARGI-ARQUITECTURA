@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -15,6 +16,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const currentService = Math.max(0, services.findIndex((sv) => pathname === `/servicios/${sv.slug}`));
+  const [activeService, setActiveService] = useState(currentService);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -32,7 +35,16 @@ export function Header() {
     setLastPath(pathname);
     setOpen(false);
     setServicesOpen(false);
+    setActiveService(Math.max(0, services.findIndex((sv) => pathname === `/servicios/${sv.slug}`)));
   }
+
+  // Desplegable de servicios: cerrar con Escape aunque se haya abierto con el ratón
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setServicesOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [servicesOpen]);
 
   // Menú móvil: bloquear scroll, cerrar con Escape y mantener el foco dentro
   useEffect(() => {
@@ -98,6 +110,12 @@ export function Header() {
                   key={item.href}
                   className="relative"
                   onMouseEnter={() => setServicesOpen(true)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape" && servicesOpen) {
+                      setServicesOpen(false);
+                      e.currentTarget.querySelector<HTMLElement>("a")?.focus();
+                    }
+                  }}
                   onMouseLeave={() => setServicesOpen(false)}
                 >
                   <div className="flex items-center gap-1">
@@ -122,29 +140,94 @@ export function Header() {
                   </div>
                   <div
                     id="submenu-servicios"
-                    className={`absolute top-full left-1/2 w-[340px] -translate-x-1/2 pt-4 transition-all duration-300 ease-soft ${
-                      servicesOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+                    className={`absolute top-full left-1/2 w-[min(760px,calc(100vw-3rem))] -translate-x-[38%] pt-5 transition-all duration-300 ease-soft ${
+                      servicesOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"
                     }`}
                   >
-                    <ul className="rounded-[4px] border border-line bg-white p-2 shadow-[0_24px_50px_-20px_rgba(29,48,54,0.35)]">
-                      {services.map((s) => (
-                        <li key={s.slug}>
-                          <Link
-                            href={`/servicios/${s.slug}`}
-                            className="flex items-center gap-3.5 rounded-[3px] px-3 py-3 text-sm font-medium text-ink transition-colors hover:bg-mist hover:text-brand"
-                            onClick={() => setServicesOpen(false)}
-                            onBlur={(e) => {
-                              if (!e.currentTarget.closest("#submenu-servicios")?.contains(e.relatedTarget as Node)) setServicesOpen(false);
-                            }}
-                          >
-                            <span className="flex size-9 shrink-0 items-center justify-center rounded-[3px] bg-brand-50 text-brand">
-                              <ServiceIcon icon={s.icon} className="size-[18px]" />
-                            </span>
-                            {s.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                    {/* Flecha que señala a "Servicios" */}
+                    <span aria-hidden className="absolute top-[14px] left-[38%] size-3 -translate-x-1/2 rotate-45 rounded-[2px] border-t border-l border-line bg-white" />
+                    <div className="relative grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] overflow-hidden rounded-[6px] border border-line bg-white shadow-[0_40px_80px_-30px_rgba(29,48,54,0.45)]">
+                      <div className="p-3">
+                        <p className="px-4 pt-3 pb-2 text-[0.66rem] font-semibold tracking-[0.18em] text-body/70 uppercase">¿Quién eres?</p>
+                        <ul>
+                          {services.map((s, i) => {
+                            const active = activeService === i;
+                            return (
+                              <li key={s.slug}>
+                                <Link
+                                  href={`/servicios/${s.slug}`}
+                                  className={`group/item relative flex items-center gap-4 rounded-[4px] px-4 py-3.5 transition-colors duration-300 ${active ? "bg-mist" : ""}`}
+                                  onMouseEnter={() => setActiveService(i)}
+                                  onFocus={() => setActiveService(i)}
+                                  onClick={() => setServicesOpen(false)}
+                                  onBlur={(e) => {
+                                    if (!e.currentTarget.closest("#submenu-servicios")?.contains(e.relatedTarget as Node)) setServicesOpen(false);
+                                  }}
+                                  aria-current={pathname === `/servicios/${s.slug}` ? "page" : undefined}
+                                >
+                                  <span
+                                    aria-hidden
+                                    className={`absolute top-3 bottom-3 left-0 w-[2px] rounded-full bg-brand transition-transform duration-300 ease-soft ${active ? "scale-y-100" : "scale-y-0"}`}
+                                  />
+                                  <span
+                                    className={`flex size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                                      active ? "border-brand bg-brand text-white" : "border-line bg-white text-brand"
+                                    }`}
+                                  >
+                                    <ServiceIcon icon={s.icon} className="size-[18px]" />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className={`block font-display text-[0.98rem] font-medium tracking-normal normal-case transition-colors ${active ? "text-brand" : "text-ink"}`}>
+                                      {s.name}
+                                    </span>
+                                    <span className="mt-0.5 line-clamp-2 text-[0.78rem] leading-snug font-normal tracking-normal text-body normal-case">{s.cardSummary}</span>
+                                  </span>
+                                  <ArrowRight
+                                    aria-hidden
+                                    className={`size-4 shrink-0 text-brand transition-all duration-300 ease-soft ${active ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`}
+                                  />
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+
+                      {/* Vista destacada del servicio activo */}
+                      <div className="relative flex min-h-[340px] flex-col justify-end overflow-hidden bg-ink p-6 text-white">
+                        {services.map((s, i) => (
+                          <Image
+                            key={s.slug}
+                            src={s.cardImage}
+                            alt=""
+                            fill
+                            sizes="340px"
+                            quality={60}
+                            className={`object-cover transition-all duration-700 ease-soft ${activeService === i ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
+                          />
+                        ))}
+                        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/55 to-transparent" />
+                        <div className="relative">
+                          <p className="text-[0.66rem] font-semibold tracking-[0.18em] text-white/70 uppercase">Servicios</p>
+                          <p className="mt-2 font-display text-[1.15rem] leading-snug font-medium tracking-normal normal-case">
+                            Arquitectura y consultoría técnica adaptada a cada cliente.
+                          </p>
+                          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.72rem] font-semibold tracking-[0.1em] uppercase">
+                            <Link href="/servicios" onClick={() => setServicesOpen(false)} className="group/l inline-flex items-center gap-1.5 text-white hover:text-white/80">
+                              Ver todos <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/l:translate-x-1" aria-hidden />
+                            </Link>
+                            <Link
+                              href="/contacto#formulario"
+                              onClick={() => setServicesOpen(false)}
+                              onBlur={() => setServicesOpen(false)}
+                              className="inline-flex items-center gap-1.5 text-white/75 underline-offset-4 hover:text-white hover:underline"
+                            >
+                              Pedir presupuesto
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </li>
               ) : (
