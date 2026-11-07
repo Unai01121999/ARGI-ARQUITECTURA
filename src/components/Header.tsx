@@ -148,7 +148,6 @@ export function Header() {
                     <span aria-hidden className="absolute top-[14px] left-[38%] size-3 -translate-x-1/2 rotate-45 rounded-[2px] border-t border-l border-line bg-white" />
                     <div className="relative grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] overflow-hidden rounded-[6px] border border-line bg-white shadow-[0_40px_80px_-30px_rgba(29,48,54,0.45)]">
                       <div className="p-3">
-                        <p className="px-4 pt-3 pb-2 text-[0.66rem] font-semibold tracking-[0.18em] text-body/70 uppercase">¿Quién eres?</p>
                         <ul>
                           {services.map((s, i) => {
                             const active = activeService === i;
