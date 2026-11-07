@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RevealObserver } from "@/components/RevealObserver";
+import { ScrollToTopOnNav } from "@/components/ScrollToTopOnNav";
 import { JsonLd } from "@/components/JsonLd";
 
 const inter = localFont({
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {/* Activa las animaciones de aparición solo si hay JavaScript (sin parpadeos). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <ScrollToTopOnNav />
         <Header />
         <main id="contenido">{children}</main>
         <Footer />
