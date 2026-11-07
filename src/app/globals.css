@@ -22,7 +22,12 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+  }
+  /* Compensa la cabecera fija SOLO en los anclajes (#id). No se usa
+     scroll-padding-top en <html>: Next.js lo tiene en cuenta al cambiar
+     de página y desplazaría la vista por debajo del hero. */
+  [id] {
+    scroll-margin-top: 6rem;
   }
   body {
     @apply bg-white font-sans text-body antialiased;
