@@ -49,7 +49,7 @@ src/
 | URL definitiva del dominio | `NEXT_PUBLIC_SITE_URL` |
 | Servicios y sus textos | `src/data/services.ts` |
 | Proyectos **(los actuales son de ejemplo)** | `src/data/projects.ts` |
-| Equipo **(nombres de ejemplo)** | `src/data/team.ts` |
+| Equipo **(vacío: rellenar con los datos reales)** | `src/data/team.ts` |
 | Textos legales (marcados con `[completar]`) | `src/app/aviso-legal`, `politica-privacidad`, `politica-cookies` |
 | Fotografías | `src/assets/img/` |
 

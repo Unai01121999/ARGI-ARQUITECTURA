@@ -161,8 +161,9 @@ export default function SobreNosotrosPage() {
         </div>
       </section>
 
-      {/* Equipo */}
-      <section className="section" aria-labelledby="equipo">
+      {/* Equipo: se muestra cuando hay fichas rellenas en src/data/team.ts */}
+      {team.length > 0 && (
+        <section className="section" aria-labelledby="equipo">
         <div className="container-site">
           <SectionHeading
             id="equipo"
@@ -174,7 +175,7 @@ export default function SobreNosotrosPage() {
             {team.map((m, i) => (
               <li key={m.name} data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="group border-t-2 border-brand pt-7">
                 <span className="flex size-16 items-center justify-center rounded-full bg-brand-50 font-display text-xl font-semibold text-logo transition-colors duration-300 group-hover:bg-brand group-hover:text-white" aria-hidden>
-                  {m.name.split(" ").map((n) => n[0]).join("")}
+                  {m.name.trim().split(/\s+/).slice(0, 2).map((n) => n[0]).join("")}
                 </span>
                 <h3 className="mt-5 text-lg font-semibold">{m.name}</h3>
                 <p className="mt-1 text-sm font-medium text-logo">{m.role}</p>
@@ -183,7 +184,8 @@ export default function SobreNosotrosPage() {
             ))}
           </ul>
         </div>
-      </section>
+        </section>
+      )}
 
       {/* Metodología */}
       <section className="section bg-ink text-white/75" aria-labelledby="metodologia">

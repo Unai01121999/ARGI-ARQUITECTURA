@@ -1,6 +1,17 @@
 /**
- * Equipo del estudio. CONTENIDO DE EJEMPLO: sustituye nombres, cargos y
- * descripciones por los reales. Si añades fotografía, incorpórala aquí.
+ * Equipo del estudio — PENDIENTE DE RELLENAR CON LOS DATOS REALES.
+ *
+ * Rellena cada ficha con el nombre, el cargo y una breve descripción.
+ * Las fichas con el nombre vacío no se muestran, y si están todas vacías
+ * la sección «Equipo» no aparece en la página «Sobre nosotros».
+ * Puedes añadir o quitar fichas copiando o borrando un bloque { … }.
+ *
+ * Ejemplo:
+ *   {
+ *     name: "Nombre Apellido",
+ *     role: "Arquitecta · Socia fundadora",
+ *     bio: "Especializada en rehabilitación y patrimonio.",
+ *   },
  */
 export interface TeamMember {
   name: string;
@@ -8,25 +19,12 @@ export interface TeamMember {
   bio: string;
 }
 
-export const team: TeamMember[] = [
-  {
-    name: "Ane Etxebarria",
-    role: "Arquitecta · Socia fundadora",
-    bio: "Especializada en rehabilitación y patrimonio. Dirige los proyectos de edificación residencial y equipamientos.",
-  },
-  {
-    name: "Iker Garay",
-    role: "Arquitecto · Socio",
-    bio: "Responsable de proyectos para empresas, licencias de actividad y coordinación de obra.",
-  },
-  {
-    name: "Leire Ibarra",
-    role: "Arquitecta técnica",
-    bio: "Inspecciones técnicas, diagnóstico de patologías, mediciones y control económico de obra.",
-  },
-  {
-    name: "Mikel Urrutia",
-    role: "Ingeniero de edificación",
-    bio: "Instalaciones, eficiencia energética y certificación. Coordinación de seguridad y salud.",
-  },
+const members: TeamMember[] = [
+  { name: "", role: "", bio: "" },
+  { name: "", role: "", bio: "" },
+  { name: "", role: "", bio: "" },
+  { name: "", role: "", bio: "" },
 ];
+
+/** Solo las fichas que tienen nombre. */
+export const team = members.filter((m) => m.name.trim() !== "");
