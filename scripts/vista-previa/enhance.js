@@ -15,8 +15,9 @@ if(h){
       if(t==='bg-white'&&e.tagName==='SPAN'&&/h-\[2px\]/.test(T))return 'bg-brand';
       return t}).join(' ');
     return [e,T,S]});
-  var open=false;
-  function paint(){var solid=open||scrollY>40;st.forEach(function(x){x[0].setAttribute('class',solid?x[2]:x[1])});if(open)sw(h,'bg-white/95','bg-white')}
+  var open=false,logo=h.querySelectorAll('a[href$="index.html"] > img');
+  st=st.filter(function(x){return x[0].tagName!=='IMG'});
+  function paint(){var solid=open||scrollY>40;st.forEach(function(x){x[0].setAttribute('class',solid?x[2]:x[1])});if(logo.length===2){sw(logo[0],solid?'opacity-0':'opacity-100',solid?'opacity-100':'opacity-0');sw(logo[1],solid?'opacity-100':'opacity-0',solid?'opacity-0':'opacity-100')}if(open)sw(h,'bg-white/95','bg-white')}
   addEventListener('scroll',paint,{passive:true});paint();
   /* Menú móvil */
   var tg=h.querySelector('[aria-controls="menu-movil"]');
