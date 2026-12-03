@@ -50,7 +50,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es" className={`${inter.variable} ${outfit.variable}`} suppressHydrationWarning>
       <body>
         {/* Activa las animaciones de aparición solo si hay JavaScript (sin parpadeos). */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html:
+              "var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.remove('js')},2500)" }} />
         <ScrollToTopOnNav />
         <Header />
         <main id="contenido">{children}</main>

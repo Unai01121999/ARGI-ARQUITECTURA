@@ -20,7 +20,6 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
@@ -35,6 +34,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Permite abrir el servidor de desarrollo desde otros dispositivos de la red
+  // local (p. ej. el móvil en http://192.168.1.20:3000). Sin esto Next.js
+  // bloquea los scripts y la página se queda sin interactividad.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*", "*.local"],
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],

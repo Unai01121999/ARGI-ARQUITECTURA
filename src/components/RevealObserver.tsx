@@ -10,6 +10,9 @@ import { useEffect } from "react";
  */
 export function RevealObserver() {
   useEffect(() => {
+    // Indica al script de <head> que JS funciona; si no llegara a ejecutarse,
+    // ese script quita la clase .js y el contenido se muestra sin animación.
+    document.documentElement.classList.add("reveal-ready");
     if (!("IntersectionObserver" in window)) {
       document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
       return;

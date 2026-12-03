@@ -4,7 +4,7 @@
 - **Cabeceras de seguridad** (`next.config.ts`): Content-Security-Policy, Strict-Transport-Security
   (HSTS, 2 años, `includeSubDomains; preload`), X-Content-Type-Options, X-Frame-Options/`frame-ancestors`,
   Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy. Se elimina `X-Powered-By`.
-- **CSP**: solo recursos propios; iframes únicamente de Google Maps; `upgrade-insecure-requests`
+- **CSP**: solo recursos propios; iframes únicamente de Google Maps
   en producción. Usa `'unsafe-inline'` para los scripts de hidratación de Next.js en páginas
   estáticas; para eliminarlo habría que usar nonces vía `proxy.ts`, lo que obliga a renderizado
   dinámico (peor rendimiento). Valora el compromiso antes de cambiarlo.
