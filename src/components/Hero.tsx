@@ -10,11 +10,10 @@ interface HeroProps {
   subtitle: string;
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
-  caption?: { title: string; subtitle: string; href: string };
 }
 
 /** Hero principal a pantalla completa (portada). */
-export function Hero({ image, imageAlt, eyebrow, title, subtitle, primary, secondary, caption }: HeroProps) {
+export function Hero({ image, imageAlt, eyebrow, title, subtitle, primary, secondary }: HeroProps) {
   return (
     <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-white lg:items-center">
       <div className="hero-bg absolute inset-0 -z-10">
@@ -41,18 +40,6 @@ export function Hero({ image, imageAlt, eyebrow, title, subtitle, primary, secon
         </div>
       </div>
 
-      {caption && (
-        <Link
-          href={caption.href}
-          className="group absolute right-24 bottom-8 hidden text-right text-[0.7rem] tracking-[0.12em] text-white/80 uppercase transition-colors hover:text-white md:block lg:right-28 lg:bottom-10"
-        >
-          <span className="flex items-center justify-end gap-2 font-semibold">
-            {caption.title}
-            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-          </span>
-          <span className="mt-1 block tracking-[0.06em] normal-case">{caption.subtitle}</span>
-        </Link>
-      )}
     </section>
   );
 }

@@ -26,7 +26,6 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const showcase = featuredProjects[0];
   return (
     <>
       <Hero
@@ -37,7 +36,6 @@ export default function HomePage() {
         subtitle="Soluciones arquitectónicas y técnicas adaptadas a las necesidades de cada cliente."
         primary={{ label: "Ver proyectos", href: "/proyectos" }}
         secondary={{ label: "Solicitar información", href: "/contacto#formulario" }}
-        caption={{ title: showcase.title, subtitle: showcase.location, href: `/proyectos/${showcase.slug}` }}
       />
 
       {/* Servicios */}
