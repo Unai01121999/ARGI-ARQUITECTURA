@@ -42,18 +42,18 @@ export function Footer() {
           <h2 className="mb-5 font-sans text-[0.72rem] font-semibold tracking-[0.18em] text-white uppercase">Contacto</h2>
           <address className="space-y-4 text-[0.92rem] not-italic">
             <p className="flex gap-3">
-              <MapPin className="mt-0.5 size-[18px] shrink-0 text-brand-light" aria-hidden />
+              <MapPin className="mt-0.5 size-[18px] shrink-0 text-logo" aria-hidden />
               <span>{fullAddress}</span>
             </p>
             <p>
               <a href={`tel:${siteConfig.contact.phoneHref}`} className="flex gap-3 transition-colors hover:text-white">
-                <Phone className="mt-0.5 size-[18px] shrink-0 text-brand-light" aria-hidden />
+                <Phone className="mt-0.5 size-[18px] shrink-0 text-logo" aria-hidden />
                 {siteConfig.contact.phone}
               </a>
             </p>
             <p>
               <a href={`mailto:${siteConfig.contact.email}`} className="flex gap-3 break-all transition-colors hover:text-white">
-                <Mail className="mt-0.5 size-[18px] shrink-0 text-brand-light" aria-hidden />
+                <Mail className="mt-0.5 size-[18px] shrink-0 text-logo" aria-hidden />
                 {siteConfig.contact.email}
               </a>
             </p>

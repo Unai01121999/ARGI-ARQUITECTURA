@@ -97,7 +97,7 @@ export default async function ServicePage({ params }: PageProps<"/servicios/[slu
           <ul className="mt-12 grid gap-px overflow-hidden rounded-[4px] border border-line bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
             {service.services.map((item, i) => (
               <li key={item.title} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 80}ms` }} className="group bg-white p-7 transition-colors duration-300 hover:bg-brand-50/60 lg:p-9">
-                <span className="font-display text-sm font-semibold text-brand-light">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-sm font-semibold text-logo">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-[1.15rem] font-semibold">{item.title}</h3>
                 <p className="mt-2 text-[0.92rem] leading-relaxed">{item.description}</p>
               </li>
@@ -198,10 +198,10 @@ export default async function ServicePage({ params }: PageProps<"/servicios/[slu
               <li key={o.slug}>
                 <Link href={`/servicios/${o.slug}`} className="group flex min-h-16 items-center justify-between gap-4 rounded-[4px] border border-line px-5 py-4 transition-all duration-300 hover:border-brand hover:bg-brand-50/50">
                   <span className="flex items-center gap-3 font-medium text-ink">
-                    <ServiceIcon icon={o.icon} className="size-5 text-brand" />
+                    <ServiceIcon icon={o.icon} className="size-5 text-logo" />
                     {o.name}
                   </span>
-                  <ArrowRight className="size-4 text-brand transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  <ArrowRight className="size-4 text-logo transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
                 </Link>
               </li>
             ))}

@@ -119,7 +119,7 @@ export default function SobreNosotrosPage() {
               ].map((h) => (
                 <li key={h.year} className="relative">
                   <span className="absolute top-1.5 -left-[37px] size-[10px] rounded-full border-2 border-white bg-brand ring-1 ring-brand" aria-hidden />
-                  <p className="font-display text-lg font-semibold text-brand">{h.year}</p>
+                  <p className="font-display text-lg font-semibold text-logo">{h.year}</p>
                   <p className="mt-1 leading-relaxed">{h.text}</p>
                 </li>
               ))}
@@ -152,7 +152,7 @@ export default function SobreNosotrosPage() {
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map(({ Icon, title, text }, i) => (
               <li key={title} data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="rounded-[4px] bg-white p-8 transition-shadow duration-500 hover:shadow-[0_24px_50px_-30px_rgba(29,48,54,0.4)]">
-                <Icon className="size-8 text-brand" strokeWidth={1.4} aria-hidden />
+                <Icon className="size-8 text-logo" strokeWidth={1.4} aria-hidden />
                 <h3 className="mt-6 text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-[0.92rem] leading-relaxed">{text}</p>
               </li>
@@ -173,11 +173,11 @@ export default function SobreNosotrosPage() {
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m, i) => (
               <li key={m.name} data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="group border-t-2 border-brand pt-7">
-                <span className="flex size-16 items-center justify-center rounded-full bg-brand-50 font-display text-xl font-semibold text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white" aria-hidden>
+                <span className="flex size-16 items-center justify-center rounded-full bg-brand-50 font-display text-xl font-semibold text-logo transition-colors duration-300 group-hover:bg-brand group-hover:text-white" aria-hidden>
                   {m.name.split(" ").map((n) => n[0]).join("")}
                 </span>
                 <h3 className="mt-5 text-lg font-semibold">{m.name}</h3>
-                <p className="mt-1 text-sm font-medium text-brand">{m.role}</p>
+                <p className="mt-1 text-sm font-medium text-logo">{m.role}</p>
                 <p className="mt-3 text-[0.9rem] leading-relaxed">{m.bio}</p>
               </li>
             ))}
@@ -192,7 +192,7 @@ export default function SobreNosotrosPage() {
           <ol className="mt-14 grid gap-px overflow-hidden rounded-[4px] bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
             {method.map((m, i) => (
               <li key={m.title} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 90}ms` }} className="bg-ink p-8 lg:p-10">
-                <span className="font-display text-4xl font-light text-brand-light">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-4xl font-light text-logo">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-5 text-xl font-medium text-white">{m.title}</h3>
                 <p className="mt-2 leading-relaxed">{m.text}</p>
               </li>
@@ -214,7 +214,7 @@ export default function SobreNosotrosPage() {
                 { Icon: Leaf, t: "Eficiencia energética y certificación" },
               ].map(({ Icon, t }) => (
                 <li key={t} className="flex items-center gap-3 font-medium text-ink">
-                  <Icon className="size-5 text-brand" strokeWidth={1.6} aria-hidden /> {t}
+                  <Icon className="size-5 text-logo" strokeWidth={1.6} aria-hidden /> {t}
                 </li>
               ))}
             </ul>
@@ -223,10 +223,10 @@ export default function SobreNosotrosPage() {
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={`/servicios/${s.slug}`} className="group flex h-full flex-col rounded-[4px] border border-line p-7 transition-all duration-300 hover:border-brand hover:shadow-[0_20px_40px_-30px_rgba(0,107,69,0.6)]">
-                  <ServiceIcon icon={s.icon} className="size-7 text-brand" />
-                  <h3 className="mt-5 text-lg font-semibold group-hover:text-brand">{s.name}</h3>
+                  <ServiceIcon icon={s.icon} className="size-7 text-logo" />
+                  <h3 className="mt-5 text-lg font-semibold group-hover:text-logo">{s.name}</h3>
                   <p className="mt-2 text-[0.9rem] leading-relaxed">{s.cardSummary}</p>
-                  <ArrowRight className="mt-auto size-5 self-end pt-0 text-brand transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  <ArrowRight className="mt-auto size-5 self-end pt-0 text-logo transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
                 </Link>
               </li>
             ))}

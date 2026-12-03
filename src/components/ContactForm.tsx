@@ -106,11 +106,11 @@ export function ContactForm({ defaultService = "", messagePlaceholder, origin = 
   if (status === "success") {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="rounded-[4px] border border-brand/20 bg-brand-50 p-8 text-center outline-none sm:p-12">
-        <CircleCheck className="mx-auto size-12 text-brand" aria-hidden />
+        <CircleCheck className="mx-auto size-12 text-logo" aria-hidden />
         <h3 className="mt-5 text-2xl font-medium">Gracias, hemos recibido tu mensaje</h3>
         <p className="mx-auto mt-3 max-w-md">
           Te responderemos lo antes posible, normalmente en uno o dos días laborables. Si tu consulta es urgente, puedes llamarnos al{" "}
-          <a href={`tel:${siteConfig.contact.phoneHref}`} className="font-semibold text-brand">
+          <a href={`tel:${siteConfig.contact.phoneHref}`} className="font-semibold text-logo">
             {siteConfig.contact.phone}
           </a>
           .
@@ -282,7 +282,7 @@ export function ContactForm({ defaultService = "", messagePlaceholder, origin = 
             />
             <label htmlFor={id("privacy")} className="cursor-pointer text-[0.85rem] leading-relaxed">
               He leído y acepto la{" "}
-              <Link href="/politica-privacidad" className="font-medium text-brand underline underline-offset-2" target="_blank">
+              <Link href="/politica-privacidad" className="font-medium text-logo underline underline-offset-2" target="_blank">
                 política de privacidad
               </Link>
               . Los datos se utilizarán únicamente para responder a esta consulta. <Req />
@@ -301,15 +301,15 @@ export function ContactForm({ defaultService = "", messagePlaceholder, origin = 
                 <p className="font-semibold">El envío online todavía no está disponible.</p>
                 <p className="mt-1">
                   {serverMessage || "Tu mensaje no se ha enviado."} Mientras tanto, puedes contactarnos por{" "}
-                  <a className="font-semibold text-brand underline" href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(values.message)}`}>
+                  <a className="font-semibold text-logo underline" href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(values.message)}`}>
                     correo electrónico
                   </a>
                   , por{" "}
-                  <a className="font-semibold text-brand underline" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+                  <a className="font-semibold text-logo underline" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
                     WhatsApp
                   </a>{" "}
                   o llamando al{" "}
-                  <a className="font-semibold text-brand underline" href={`tel:${siteConfig.contact.phoneHref}`}>
+                  <a className="font-semibold text-logo underline" href={`tel:${siteConfig.contact.phoneHref}`}>
                     {siteConfig.contact.phone}
                   </a>
                   .
@@ -344,7 +344,7 @@ export function ContactForm({ defaultService = "", messagePlaceholder, origin = 
 
 function Req() {
   return (
-    <span className="text-brand" aria-hidden>
+    <span className="text-logo" aria-hidden>
       *
     </span>
   );

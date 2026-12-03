@@ -11,8 +11,8 @@ const networks = [
 export function SocialLinks({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const cls =
     tone === "light"
-      ? "border-white/25 text-white/85 hover:border-white hover:bg-white hover:text-brand-dark"
-      : "border-line text-brand hover:border-brand hover:bg-brand hover:text-white";
+      ? "border-white/25 text-white/85 hover:border-white hover:bg-white hover:text-logo-dark"
+      : "border-line text-logo hover:border-brand hover:bg-brand hover:text-white";
   return (
     <ul className="flex flex-wrap gap-2.5">
       {networks

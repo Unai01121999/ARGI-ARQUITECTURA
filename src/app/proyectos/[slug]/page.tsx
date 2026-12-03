@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {project.features.map((f) => (
                 <li key={f} className="flex items-start gap-3 rounded-[3px] bg-mist px-4 py-3.5 text-[0.92rem]">
-                  <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+                  <Check className="mt-0.5 size-4 shrink-0 text-logo" aria-hidden />
                   {f}
                 </li>
               ))}
@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
 
           <aside className="lg:col-span-5" aria-label="Ficha técnica">
             <div className="rounded-[4px] border border-line p-7 sm:p-9 lg:sticky lg:top-28">
-              <h2 className="text-[0.72rem] font-semibold tracking-[0.18em] text-brand uppercase">Ficha técnica</h2>
+              <h2 className="text-[0.72rem] font-semibold tracking-[0.18em] text-logo uppercase">Ficha técnica</h2>
               <dl className="mt-6 divide-y divide-line">
                 {facts.map((f) => (
                   <div key={f.label} className="flex justify-between gap-6 py-3.5 text-[0.92rem]">
@@ -125,19 +125,19 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
 
       <nav aria-label="Otros proyectos" className="border-y border-line">
         <div className="container-site grid sm:grid-cols-2">
-          <Link href={`/proyectos/${prev.slug}`} className="group flex items-center gap-4 py-8 transition-colors hover:text-brand sm:border-r sm:border-line sm:pr-8">
-            <ArrowLeft className="size-5 shrink-0 text-brand transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
+          <Link href={`/proyectos/${prev.slug}`} className="group flex items-center gap-4 py-8 transition-colors hover:text-logo sm:border-r sm:border-line sm:pr-8">
+            <ArrowLeft className="size-5 shrink-0 text-logo transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
             <span>
               <span className="block text-[0.72rem] font-semibold tracking-[0.14em] text-body/80 uppercase">Anterior</span>
-              <span className="font-display text-lg font-medium text-ink group-hover:text-brand">{prev.title}</span>
+              <span className="font-display text-lg font-medium text-ink group-hover:text-logo">{prev.title}</span>
             </span>
           </Link>
           <Link href={`/proyectos/${next.slug}`} className="group flex items-center justify-end gap-4 border-t border-line py-8 text-right transition-colors sm:border-t-0 sm:pl-8">
             <span>
               <span className="block text-[0.72rem] font-semibold tracking-[0.14em] text-body/80 uppercase">Siguiente</span>
-              <span className="font-display text-lg font-medium text-ink group-hover:text-brand">{next.title}</span>
+              <span className="font-display text-lg font-medium text-ink group-hover:text-logo">{next.title}</span>
             </span>
-            <ArrowRight className="size-5 shrink-0 text-brand transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            <ArrowRight className="size-5 shrink-0 text-logo transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>
       </nav>

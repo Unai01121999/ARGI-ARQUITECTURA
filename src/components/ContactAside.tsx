@@ -15,7 +15,7 @@ export function ContactAside({ showHours = true }: { showHours?: boolean }) {
       <ul className="space-y-6">
         {items.map(({ Icon, label, value, href, external }) => (
           <li key={label} className="flex gap-4">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-logo">
               <Icon className="size-5" aria-hidden />
             </span>
             <div className="min-w-0">
@@ -23,7 +23,7 @@ export function ContactAside({ showHours = true }: { showHours?: boolean }) {
               {href ? (
                 <a
                   href={href}
-                  className="mt-0.5 block font-medium break-words text-ink transition-colors hover:text-brand"
+                  className="mt-0.5 block font-medium break-words text-ink transition-colors hover:text-logo"
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
                   {value}
@@ -36,7 +36,7 @@ export function ContactAside({ showHours = true }: { showHours?: boolean }) {
         ))}
         {showHours && (
           <li className="flex gap-4">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-logo">
               <Clock className="size-5" aria-hidden />
             </span>
             <div>

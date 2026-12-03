@@ -44,7 +44,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
               aria-pressed={active}
               onClick={() => select(f)}
               className={`flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-5 text-[0.82rem] font-medium whitespace-nowrap transition-all duration-300 ${
-                active ? "border-brand bg-brand text-white" : "border-line bg-white text-ink hover:border-brand hover:text-brand"
+                active ? "border-brand bg-brand text-white" : "border-line bg-white text-ink hover:border-brand hover:text-logo"
               }`}
             >
               {f === "todos" ? "Todos" : projectCategories[f]}

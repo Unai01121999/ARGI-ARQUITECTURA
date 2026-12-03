@@ -40,7 +40,7 @@ export function ServiceCard({ service, index = 0, headingLevel = "h3", className
             </li>
           ))}
         </ul>
-        <span className="mt-auto flex items-center justify-between pt-6 text-sm font-semibold text-brand">
+        <span className="mt-auto flex items-center justify-between pt-6 text-sm font-semibold text-logo">
           <span className="opacity-0 transition-opacity duration-300 group-hover:opacity-100">Más información</span>
           <ArrowRight className="size-5 transition-transform duration-300 ease-soft group-hover:translate-x-1" aria-hidden />
         </span>

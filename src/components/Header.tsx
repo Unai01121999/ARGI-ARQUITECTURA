@@ -80,7 +80,7 @@ export function Header() {
 
   const solid = scrolled || open;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const linkTone = solid ? "text-ink hover:text-brand" : "text-white/90 hover:text-white";
+  const linkTone = solid ? "text-ink hover:text-logo" : "text-white/90 hover:text-white";
 
   return (
     <header
@@ -94,7 +94,7 @@ export function Header() {
     >
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-[3px] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-brand"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-[3px] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-logo"
       >
         Saltar al contenido
       </a>
@@ -170,20 +170,20 @@ export function Header() {
                                   />
                                   <span
                                     className={`flex size-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                                      active ? "border-brand bg-brand text-white" : "border-line bg-white text-brand"
+                                      active ? "border-brand bg-brand text-white" : "border-line bg-white text-logo"
                                     }`}
                                   >
                                     <ServiceIcon icon={s.icon} className="size-[18px]" />
                                   </span>
                                   <span className="min-w-0 flex-1">
-                                    <span className={`block font-display text-[0.98rem] font-medium tracking-normal normal-case transition-colors ${active ? "text-brand" : "text-ink"}`}>
+                                    <span className={`block font-display text-[0.98rem] font-medium tracking-normal normal-case transition-colors ${active ? "text-logo" : "text-ink"}`}>
                                       {s.name}
                                     </span>
                                     <span className="mt-0.5 line-clamp-2 text-[0.78rem] leading-snug font-normal tracking-normal text-body normal-case">{s.cardSummary}</span>
                                   </span>
                                   <ArrowRight
                                     aria-hidden
-                                    className={`size-4 shrink-0 text-brand transition-all duration-300 ease-soft ${active ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`}
+                                    className={`size-4 shrink-0 text-logo transition-all duration-300 ease-soft ${active ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`}
                                   />
                                 </Link>
                               </li>
@@ -278,18 +278,18 @@ export function Header() {
               <li key={item.href} style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }} className={`transition-all duration-500 ease-soft ${open ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"}`}>
                 <Link
                   href={item.href}
-                  className={`flex items-center justify-between py-4 font-display text-[1.6rem] font-medium ${isActive(item.href) ? "text-brand" : "text-ink"}`}
+                  className={`flex items-center justify-between py-4 font-display text-[1.6rem] font-medium ${isActive(item.href) ? "text-logo" : "text-ink"}`}
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
                   {item.label}
-                  <ArrowRight className="size-5 text-brand" aria-hidden />
+                  <ArrowRight className="size-5 text-logo" aria-hidden />
                 </Link>
                 {item.href === "/servicios" && (
                   <ul className="grid grid-cols-1 gap-1 pb-4 xs:grid-cols-2">
                     {services.map((s) => (
                       <li key={s.slug}>
                         <Link href={`/servicios/${s.slug}`} className="flex min-h-11 items-center gap-2.5 rounded-[3px] bg-mist px-3 py-2 text-sm font-medium text-ink">
-                          <ServiceIcon icon={s.icon} className="size-4 shrink-0 text-brand" />
+                          <ServiceIcon icon={s.icon} className="size-4 shrink-0 text-logo" />
                           {s.name}
                         </Link>
                       </li>

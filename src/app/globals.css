@@ -5,6 +5,9 @@
   --color-brand-dark: #004b35;
   --color-brand-light: #16865b;
   --color-brand-50: #eaf4ef;
+  /* Verde del logotipo: textos e iconos */
+  --color-logo: #359937;
+  --color-logo-dark: #2a7d2c;
   --color-ink: #1d3036;
   --color-body: #555b59;
   --color-mist: #f4f5f4;
@@ -67,7 +70,7 @@
     @apply py-20 sm:py-24 lg:py-32;
   }
   .eyebrow {
-    @apply font-sans text-[0.72rem] font-semibold tracking-[0.18em] text-brand uppercase;
+    @apply font-sans text-[0.72rem] font-semibold tracking-[0.18em] text-logo uppercase;
   }
   .h-display {
     font-size: clamp(2.25rem, 1.3rem + 4.2vw, 4.25rem);
@@ -97,17 +100,17 @@
     @apply bg-brand text-white shadow-[0_1px_0_rgba(0,0,0,0.04)] hover:bg-brand-dark hover:shadow-lg hover:shadow-brand/20;
   }
   .btn-light {
-    @apply bg-white text-brand-dark hover:bg-brand-50;
+    @apply bg-white text-logo hover:bg-brand-50;
   }
   .btn-outline-light {
-    @apply border border-white/60 text-white hover:border-white hover:bg-white hover:text-brand-dark;
+    @apply border border-white/60 text-white hover:border-white hover:bg-white hover:text-logo-dark;
   }
   .btn-outline {
-    @apply border border-brand text-brand hover:bg-brand hover:text-white;
+    @apply border border-brand text-logo hover:bg-brand hover:text-white;
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-dark;
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-logo transition-colors hover:text-logo-dark;
   }
   .link-arrow svg {
     @apply size-4 transition-transform duration-300 ease-soft;
@@ -140,7 +143,7 @@
     @apply list-disc space-y-1.5 pl-5;
   }
   .prose-site a {
-    @apply font-medium text-brand underline underline-offset-4;
+    @apply font-medium text-logo underline underline-offset-4;
   }
 
   /* Campos de formulario */

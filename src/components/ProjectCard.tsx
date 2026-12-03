@@ -28,8 +28,8 @@ export function ProjectCard({ project, index = 0, showSummary = true, headingLev
         />
         <span className="absolute inset-0 bg-brand-dark/0 transition-colors duration-500 group-hover:bg-brand-dark/15" aria-hidden />
       </div>
-      <p className="mt-4 text-[0.68rem] font-semibold tracking-[0.16em] text-brand-light uppercase">{projectCategories[project.category]}</p>
-      <H className="mt-1.5 text-[1.05rem] font-semibold transition-colors group-hover:text-brand">
+      <p className="mt-4 text-[0.68rem] font-semibold tracking-[0.16em] text-logo uppercase">{projectCategories[project.category]}</p>
+      <H className="mt-1.5 text-[1.05rem] font-semibold transition-colors group-hover:text-logo">
         <Link href={`/proyectos/${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
           {project.title}
         </Link>

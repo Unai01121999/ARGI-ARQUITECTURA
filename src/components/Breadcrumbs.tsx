@@ -12,7 +12,7 @@ export function Breadcrumbs({ items, tone = "light" }: { items: Crumb[]; tone?: 
   const all = [{ label: "Inicio", href: "/" }, ...items];
   const color = tone === "light" ? "text-white/70" : "text-body";
   const current = tone === "light" ? "text-white" : "text-ink";
-  const hover = tone === "light" ? "hover:text-white" : "hover:text-brand";
+  const hover = tone === "light" ? "hover:text-white" : "hover:text-logo";
   return (
     <>
       <nav aria-label="Ruta de navegación" className={`text-[0.78rem] ${color}`}>

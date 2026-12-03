@@ -42,7 +42,7 @@ export function WhyArgi() {
         <ul className="mt-14 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-14">
           {pillars.map(({ Icon, title, text }, i) => (
             <li key={title} data-reveal style={{ ["--reveal-delay" as string]: `${i * 110}ms` }} className="group">
-              <span className="flex size-14 items-center justify-center rounded-full border border-brand/20 bg-white text-brand transition-all duration-500 ease-soft group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+              <span className="flex size-14 items-center justify-center rounded-full border border-brand/20 bg-white text-logo transition-all duration-500 ease-soft group-hover:border-brand group-hover:bg-brand group-hover:text-white">
                 <Icon className="size-7" strokeWidth={1.4} aria-hidden />
               </span>
               <h3 className="mt-6 text-xl font-semibold">{title}</h3>

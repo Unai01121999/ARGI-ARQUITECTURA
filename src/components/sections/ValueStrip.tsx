@@ -13,7 +13,7 @@ export function ValueStrip() {
       <ul className="container-site grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
         {values.map(({ Icon, title, text }) => (
           <li key={title} className="flex items-center gap-4">
-            <Icon className="size-8 shrink-0 text-brand" strokeWidth={1.3} aria-hidden />
+            <Icon className="size-8 shrink-0 text-logo" strokeWidth={1.3} aria-hidden />
             <div>
               <p className="text-[0.88rem] font-semibold text-ink">{title}</p>
               <p className="text-[0.78rem] leading-snug">{text}</p>

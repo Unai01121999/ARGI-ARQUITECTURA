@@ -61,7 +61,7 @@ export default function EntornoPage() {
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {lines.map(({ Icon, title, text }, i) => (
               <li key={title} data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="rounded-[4px] border border-line p-8">
-                <Icon className="size-8 text-brand" strokeWidth={1.4} aria-hidden />
+                <Icon className="size-8 text-logo" strokeWidth={1.4} aria-hidden />
                 <h3 className="mt-6 text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-[0.92rem] leading-relaxed">{text}</p>
               </li>
