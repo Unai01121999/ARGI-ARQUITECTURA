@@ -230,7 +230,7 @@ export function Header() {
                   </div>
                 </li>
               ) : (
-                <li key={item.href}>
+                <li key={item.href} className="flex">
                   <Link
                     href={item.href}
                     className={`relative py-2 text-[0.78rem] font-semibold tracking-[0.1em] uppercase transition-colors ${linkTone}`}
