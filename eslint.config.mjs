@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copia estática generada y su script de navegador (ES5 compacto)
+    "vista-previa/**",
+    "scripts/vista-previa/enhance.js",
   ]),
 ]);
 

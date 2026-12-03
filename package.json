@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "vista-previa": "node scripts/vista-previa/build.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",
