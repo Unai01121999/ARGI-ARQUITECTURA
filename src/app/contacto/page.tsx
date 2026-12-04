@@ -60,7 +60,17 @@ export default function ContactoPage() {
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <span className="mt-6 text-[0.72rem] font-semibold tracking-[0.14em] text-body/80 uppercase">{label}</span>
-                  <span className="mt-1.5 font-display text-[1.05rem] leading-snug font-medium break-words text-ink">{value}</span>
+                  <span className="mt-1.5 font-display text-[1.05rem] leading-snug font-medium break-words text-ink">
+                    {/* En los correos, permite partir la línea justo después de la @ */}
+                    {value.includes("@") ? (
+                      <>
+                        {value.split("@")[0]}@<wbr />
+                        {value.split("@")[1]}
+                      </>
+                    ) : (
+                      value
+                    )}
+                  </span>
                   <span className="mt-auto pt-5 text-sm font-semibold text-logo">{action} →</span>
                 </a>
               </li>

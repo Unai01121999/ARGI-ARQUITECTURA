@@ -35,7 +35,7 @@ export const siteConfig = {
   contact: {
     phone: "946 05 51 26",
     phoneHref: "+34946055126",
-    email: "info@argiarquitectura.com",
+    email: "argiarquitectura@argiarquitectura.com",
     /** Resumen del horario (bloques de contacto y páginas de servicio). */
     hours: [
       { days: "Lunes, miércoles y viernes", time: "9:00 – 14:00" },
