@@ -27,7 +27,6 @@ export function Footer() {
               {i.label}
             </FooterLink>
           ))}
-          <FooterLink href="/entorno">ARGI / Entorno</FooterLink>
         </FooterCol>
 
         <FooterCol title="Servicios" className="lg:col-span-3">

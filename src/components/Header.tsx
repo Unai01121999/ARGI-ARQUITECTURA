@@ -243,7 +243,7 @@ export function Header() {
               ),
             )}
           </ul>
-          <Link href="/contacto#formulario" className={`btn min-h-11 px-5 ${solid ? "btn-primary" : "btn-light"}`}>
+          <Link href="/contacto#formulario" className={`btn hidden min-h-11 px-5 xl:inline-flex ${solid ? "btn-primary" : "btn-light"}`}>
             Pedir presupuesto
           </Link>
         </nav>
