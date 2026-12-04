@@ -26,25 +26,37 @@ export const siteConfig = {
     area: "Enkarterri",
     country: "ES",
     countryName: "España",
-    street: "Calle Correría, 0",
+    street: "La Magdalena Ibilbidea, 17",
     postalCode: "48800",
     /** Coordenadas aproximadas para datos estructurados. */
     geo: { lat: 43.1931, lng: -3.1958 },
   },
 
   contact: {
-    phone: "+34 946 000 000",
-    phoneHref: "+34946000000",
+    phone: "946 05 51 26",
+    phoneHref: "+34946055126",
     email: "info@argiarquitectura.com",
+    /** Resumen del horario (bloques de contacto y páginas de servicio). */
     hours: [
-      { days: "Lunes a jueves", time: "8:30 – 14:00 · 15:30 – 18:30" },
-      { days: "Viernes", time: "8:30 – 14:30" },
+      { days: "Lunes, miércoles y viernes", time: "9:00 – 14:00" },
+      { days: "Martes y jueves", time: "9:00 – 14:00 · 15:30 – 18:00" },
+      { days: "Sábado y domingo", time: "Cerrado" },
     ],
+    /** Horario día a día (página de contacto). */
+    weekly: [
+      { day: "Lunes", time: "9:00 – 14:00" },
+      { day: "Martes", time: "9:00 – 14:00 · 15:30 – 18:00" },
+      { day: "Miércoles", time: "9:00 – 14:00" },
+      { day: "Jueves", time: "9:00 – 14:00 · 15:30 – 18:00" },
+      { day: "Viernes", time: "9:00 – 14:00" },
+      { day: "Sábado", time: "Cerrado" },
+      { day: "Domingo", time: "Cerrado" },
+    ],
+    hoursNote: "El horario puede variar en días festivos.",
     /** Formato schema.org para los horarios. */
     openingHoursSpec: [
-      { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:30", closes: "14:00" },
-      { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "15:30", closes: "18:30" },
-      { dayOfWeek: ["Friday"], opens: "08:30", closes: "14:30" },
+      { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "14:00" },
+      { dayOfWeek: ["Tuesday", "Thursday"], opens: "15:30", closes: "18:00" },
     ],
   },
 
@@ -63,8 +75,8 @@ export const siteConfig = {
 
   maps: {
     apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
-    /** Texto de búsqueda que se muestra en el mapa. */
-    query: "Balmaseda, Bizkaia",
+    /** Texto de búsqueda del mapa. Vacío = se usa la dirección del estudio. */
+    query: "",
   },
 
   foundedYear: 2008,
