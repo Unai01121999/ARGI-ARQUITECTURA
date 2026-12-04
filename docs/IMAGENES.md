@@ -43,6 +43,7 @@
 | `entorno-montana.webp` | https://images.unsplash.com/photo-1551632811-561732d1e306 |
 | `entorno-futbol.webp` | https://images.unsplash.com/photo-1574629810360-7efbbe195018 |
 | `entorno-paisaje.webp` | https://images.unsplash.com/photo-1464822759023-fed622ff2c3b |
+| `entorno-ermita.webp` | Imagen aportada por el cliente (hero de la página Entorno). Confirmar derechos de uso antes de publicar. |
 | `entorno-futbol-noche.webp` | https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d |
 | `entorno-bosque.webp` | https://images.unsplash.com/photo-1473448912268-2022ce9509d8 |
 | `arquitectura-blanca.webp` | https://images.unsplash.com/photo-1487958449943-2429e8be8625 |

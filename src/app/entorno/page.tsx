@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import heroImg from "@/assets/img/entorno-paisaje.webp";
+import heroImg from "@/assets/img/entorno-ermita.webp";
 import montana from "@/assets/img/entorno-montana.webp";
 import futbol from "@/assets/img/entorno-futbol.webp";
 import futbolNoche from "@/assets/img/entorno-futbol-noche.webp";
@@ -42,7 +42,7 @@ export default function EntornoPage() {
         eyebrow="ARGI / Entorno"
         intro="La arquitectura forma parte de la vida de las personas y de los lugares donde vivimos. Por eso nos implicamos en las iniciativas que hacen comunidad."
         image={heroImg}
-        imageAlt="Paisaje de montaña y bosque"
+        imageAlt="Ermita de piedra en lo alto de un monte, con valles, bosques y montañas al fondo"
         breadcrumbs={[{ label: "Entorno", href: "/entorno" }]}
       />
       <section className="section" aria-labelledby="compromiso">
