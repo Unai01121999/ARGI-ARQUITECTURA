@@ -62,9 +62,22 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-4 py-6 text-[0.8rem] sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {siteConfig.legalName}. Todos los derechos reservados.
-          </p>
+          <div className="space-y-1.5">
+            <p>
+              © {year} {siteConfig.legalName.replace(/\.$/, "")}. Todos los derechos reservados.
+            </p>
+            <p>
+              Web diseñada y desarrollada por{" "}
+              <a
+                href="https://www.sarebidea.com"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                SAREBIDEA
+              </a>
+            </p>
+          </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalNav.map((l) => (
               <li key={l.href}>
