@@ -79,7 +79,7 @@ export const siteConfig = {
     query: "",
   },
 
-  foundedYear: 2008,
+  foundedYear: 2015,
 } as const;
 
 export type SiteConfig = typeof siteConfig;

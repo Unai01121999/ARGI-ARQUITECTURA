@@ -112,15 +112,32 @@ export default function SobreNosotrosPage() {
             </h2>
             <ol className="mt-10 space-y-8 border-l border-line pl-8">
               {[
-                { year: siteConfig.foundedYear, text: `Fundación del estudio en ${siteConfig.location.locality}, centrado en vivienda y rehabilitación.` },
-                { year: siteConfig.foundedYear + 5, text: "Primeros encargos de asistencia técnica a ayuntamientos y proyectos de equipamientos." },
-                { year: siteConfig.foundedYear + 9, text: "Ampliación del equipo e incorporación de la consultoría para empresas y licencias de actividad." },
-                { year: new Date().getFullYear(), text: "Un equipo multidisciplinar al servicio de particulares, comunidades, empresas y administraciones." },
+                {
+                  year: 2015,
+                  title: "Fundación de Argi Arquitectura",
+                  text: "Rubén Vadillo Ochoa inicia su proyecto profesional independiente en Balmaseda, dando origen a Argi Arquitectura.",
+                },
+                {
+                  year: 2017,
+                  title: "Crecimiento del equipo",
+                  text: "El estudio amplía su equipo profesional y consolida su actividad, apostando por la sostenibilidad y la colaboración en proyectos de arquitectura.",
+                },
+                {
+                  year: 2019,
+                  title: "Nueva sede y expansión",
+                  text: "Inauguración de las nuevas oficinas en el Paseo de la Magdalena, 17, en Balmaseda, y ampliación de su actividad en proyectos de arquitectura y obra pública.",
+                },
+                {
+                  year: 2026,
+                  title: "Argi Arquitectura y Consultoría",
+                  text: "Nueva etapa como estudio multidisciplinar, ofreciendo servicios integrales de arquitectura, rehabilitación y consultoría a particulares, comunidades, empresas y administraciones públicas.",
+                },
               ].map((h) => (
                 <li key={h.year} className="relative">
                   <span className="absolute top-1.5 -left-[37px] size-[10px] rounded-full border-2 border-white bg-brand ring-1 ring-brand" aria-hidden />
                   <p className="font-display text-lg font-semibold text-logo">{h.year}</p>
-                  <p className="mt-1 leading-relaxed">{h.text}</p>
+                  <h3 className="mt-1 text-lg font-semibold">{h.title}</h3>
+                  <p className="mt-1.5 leading-relaxed">{h.text}</p>
                 </li>
               ))}
             </ol>
