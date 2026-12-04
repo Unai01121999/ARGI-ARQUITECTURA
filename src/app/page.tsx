@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import hero from "@/assets/img/hero-balmaseda.webp";
+import hero from "@/assets/img/hero-casa-madera.webp";
 import { siteConfig, absoluteUrl } from "@/config/site";
 import { featuredProjects } from "@/data/projects";
 import { Hero } from "@/components/Hero";
@@ -30,7 +30,7 @@ export default function HomePage() {
     <>
       <Hero
         image={hero}
-        imageAlt="Balmaseda: el Puente Viejo sobre el río Cadagua, con viviendas del pueblo y la torre de una iglesia al fondo"
+        imageAlt="Vivienda contemporánea de madera y vidrio integrada entre árboles"
         eyebrow="Arquitectura + Consultoría"
         title="Proyectamos, rehabilitamos y transformamos edificios y espacios."
         subtitle="Soluciones arquitectónicas y técnicas adaptadas a las necesidades de cada cliente."

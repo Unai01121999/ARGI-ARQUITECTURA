@@ -3,7 +3,6 @@
 | Archivo | Foto original |
 |---|---|
 | `hero-casa-madera.webp` | https://images.unsplash.com/photo-1600585154340-be6161a56a0c |
-| `hero-balmaseda.webp` | Imagen aportada por el cliente (hero de inicio). Confirmar derechos de uso antes de publicar. |
 | `particulares.webp` | https://images.unsplash.com/photo-1618221195710-dd6b41faaea6 |
 | `comunidades.webp` | https://images.unsplash.com/photo-1460317442991-0ec209397118 |
 | `empresas.webp` | https://images.unsplash.com/photo-1517248135467-4c7edcad34c4 |
