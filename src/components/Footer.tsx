@@ -51,9 +51,12 @@ export function Footer() {
               </a>
             </p>
             <p>
-              <a href={`mailto:${siteConfig.contact.email}`} className="flex gap-3 break-all transition-colors hover:text-white">
+              <a href={`mailto:${siteConfig.contact.email}`} className="flex gap-3 break-words transition-colors hover:text-white">
                 <Mail className="mt-0.5 size-[18px] shrink-0 text-logo" aria-hidden />
-                {siteConfig.contact.email}
+                <span className="min-w-0">
+                  {siteConfig.contact.email.split("@")[0]}@<wbr />
+                  {siteConfig.contact.email.split("@")[1]}
+                </span>
               </a>
             </p>
           </address>
